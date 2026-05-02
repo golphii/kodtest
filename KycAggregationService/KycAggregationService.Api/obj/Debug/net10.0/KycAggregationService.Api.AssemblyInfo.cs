@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KycAggregationService.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+989ae051e951e8c7613f28969da5563e1d57ba4e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6e7878e30ad3446e31c3e7c8472f53b428333405")]
 [assembly: System.Reflection.AssemblyProductAttribute("KycAggregationService.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KycAggregationService.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
