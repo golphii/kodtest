@@ -6,7 +6,7 @@ namespace KycAggregationService.Application.Mappers;
 
 public static class AggregatedKycDataMapper
 {
-    public static AggregatedKycDataModel CreateModel(AggregatedKycData? data)
+    public static AggregatedKycDataModel ToModel(AggregatedKycData? data)
     {
         ArgumentNullException.ThrowIfNull(data);
 
@@ -23,7 +23,7 @@ public static class AggregatedKycDataMapper
         };
     }
     
-    public static AggregatedKycData? Create(string ssn, PersonalDetailsDto? personalDetails, ContactDetailsDto? contactDetails, KycFormDto? kycForm)
+    public static AggregatedKycData? ToContract(string ssn, PersonalDetailsDto? personalDetails, ContactDetailsDto? contactDetails, KycFormDto? kycForm)
     {
         ArgumentNullException.ThrowIfNull(personalDetails);
         ArgumentNullException.ThrowIfNull(contactDetails);
@@ -49,7 +49,7 @@ public static class AggregatedKycDataMapper
         };
     }
     
-    public static AggregatedKycData? Create(AggregatedKycDataModel? model)
+    public static AggregatedKycData? ToContract(AggregatedKycDataModel? model)
     {
         ArgumentNullException.ThrowIfNull(model);
 
