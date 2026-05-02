@@ -7,13 +7,11 @@ namespace KycAggregationService.Application;
 
 public class GetKycCustomerDataQueryHandler(ICustomerDataClient client, ICustomerDataRepository repository) : IGetKycCustomerDataQueryHandler
 {
-    private readonly ICustomerDataRepository _repository = repository;
-
     public async Task<AggregatedKycData?> Handle(GetKycCustomerDataQuery query, CancellationToken cancellationToken)
     {
         var ssn = query.Ssn;
 
-        var dbResult = await _repository.GetAggregatedKycData(ssn, cancellationToken);
+        var dbResult = await repository.GetAggregatedKycData(ssn, cancellationToken);
         if (dbResult != null) return AggregatedKycDataMapper.Create(dbResult);
 
         var personalDetailsTask = client.GetPersonalDetailsAsync(ssn, cancellationToken);
@@ -26,8 +24,10 @@ public class GetKycCustomerDataQueryHandler(ICustomerDataClient client, ICustome
         var contactDetails = contactDetailsTask.Result;
         var kycForm = kycFormTask.Result;
 
+        var result = AggregatedKycDataMapper.Create(ssn, personalDetails, contactDetails, kycForm);
+
+        await repository.CreateAggregatedKycData(AggregatedKycDataMapper.CreateModel(result), cancellationToken);
         
-        
-        return AggregatedKycDataMapper.Create(ssn, personalDetails, contactDetails, kycForm);
+        return result;
     }
 }

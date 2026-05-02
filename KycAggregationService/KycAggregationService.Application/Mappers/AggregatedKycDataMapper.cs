@@ -6,15 +6,34 @@ namespace KycAggregationService.Application.Mappers;
 
 public static class AggregatedKycDataMapper
 {
+    public static AggregatedKycDataModel CreateModel(AggregatedKycData? data)
+    {
+        ArgumentNullException.ThrowIfNull(data);
+
+        return new()
+        {
+            Ssn = data.Ssn,
+            FirstName = data.FirstName,
+            LastName = data.LastName,
+            Address = data.Address,
+            PhoneNumber = data.PhoneNumber,
+            Email = data.Email,
+            TaxCountry = data.TaxCountry,
+            Income = data.Income
+        };
+    }
+    
     public static AggregatedKycData? Create(string ssn, PersonalDetailsDto? personalDetails, ContactDetailsDto? contactDetails, KycFormDto? kycForm)
     {
-        if (personalDetails is null || contactDetails is null || kycForm is null) return null;
+        ArgumentNullException.ThrowIfNull(personalDetails);
+        ArgumentNullException.ThrowIfNull(contactDetails);
 
         var address = contactDetails.Address?.FirstOrDefault() is null
             ? string.Empty
             : $"{contactDetails.Address[0].Street}, {contactDetails.Address[0].PostalCode} {contactDetails.Address[0].City}";
 
-        var incomeItem = kycForm.Items.FirstOrDefault(i => i.Key == "annual_income")?.Value;
+        var taxCountry = kycForm?.Items.FirstOrDefault(i => i.Key == "tax_country")?.Value ?? string.Empty;
+        var incomeItem = kycForm?.Items.FirstOrDefault(i => i.Key == "annual_income")?.Value;
         var income = int.TryParse(incomeItem, out var parsedIncome) ? parsedIncome : (int?)null;
         
         return new() 
@@ -25,13 +44,15 @@ public static class AggregatedKycDataMapper
             Address = address,
             PhoneNumber = contactDetails.PhoneNumbers?.FirstOrDefault(p => p.Preferred)?.Number,
             Email = contactDetails.Emails?.FirstOrDefault(e => e.Preferred)?.EmailAddress,
-            TaxCountry = kycForm.Items.FirstOrDefault(i => i.Key == "tax_country")?.Value ?? string.Empty,
+            TaxCountry = taxCountry,
             Income = income
         };
     }
     
-    public static AggregatedKycData? Create(AggregatedKycDataModel model)
+    public static AggregatedKycData? Create(AggregatedKycDataModel? model)
     {
+        ArgumentNullException.ThrowIfNull(model);
+
         return new() 
         {
             Ssn = model.Ssn,
