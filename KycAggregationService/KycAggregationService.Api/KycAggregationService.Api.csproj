@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\KycAggregationService.Application\KycAggregationService.Application.csproj" />
+    <ProjectReference Include="..\KycAggregationService.Contracts\KycAggregationService.Contracts.csproj" />
   </ItemGroup>
 
 </Project>

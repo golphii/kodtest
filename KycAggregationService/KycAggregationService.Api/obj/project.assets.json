@@ -50,6 +50,16 @@
           "bin/placeholder/KycAggregationService.Application.dll": {}
         }
       },
+      "KycAggregationService.Contracts/1.0.0": {
+        "type": "project",
+        "framework": ".NETStandard,Version=v2.1",
+        "compile": {
+          "bin/placeholder/KycAggregationService.Contracts.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/KycAggregationService.Contracts.dll": {}
+        }
+      },
       "KycAggregationService.Infrastructure/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
@@ -104,6 +114,11 @@
       "path": "../KycAggregationService.Application/KycAggregationService.Application.csproj",
       "msbuildProject": "../KycAggregationService.Application/KycAggregationService.Application.csproj"
     },
+    "KycAggregationService.Contracts/1.0.0": {
+      "type": "project",
+      "path": "../KycAggregationService.Contracts/KycAggregationService.Contracts.csproj",
+      "msbuildProject": "../KycAggregationService.Contracts/KycAggregationService.Contracts.csproj"
+    },
     "KycAggregationService.Infrastructure/1.0.0": {
       "type": "project",
       "path": "../KycAggregationService.Infrastructure/KycAggregationService.Infrastructure.csproj",
@@ -113,6 +128,7 @@
   "projectFileDependencyGroups": {
     "net10.0": [
       "KycAggregationService.Application >= 1.0.0",
+      "KycAggregationService.Contracts >= 1.0.0",
       "Microsoft.AspNetCore.OpenApi >= 10.0.2"
     ]
   },
@@ -143,6 +159,9 @@
           "projectReferences": {
             "C:\\Users\\ladfn\\Desktop\\CarnegieKodtest\\src\\KycAggregationService\\KycAggregationService.Application\\KycAggregationService.Application.csproj": {
               "projectPath": "C:\\Users\\ladfn\\Desktop\\CarnegieKodtest\\src\\KycAggregationService\\KycAggregationService.Application\\KycAggregationService.Application.csproj"
+            },
+            "C:\\Users\\ladfn\\Desktop\\CarnegieKodtest\\src\\KycAggregationService\\KycAggregationService.Contracts\\KycAggregationService.Contracts.csproj": {
+              "projectPath": "C:\\Users\\ladfn\\Desktop\\CarnegieKodtest\\src\\KycAggregationService\\KycAggregationService.Contracts\\KycAggregationService.Contracts.csproj"
             }
           }
         }

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("KycAggregationService.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d56c99c81b85bc701fc271596fc9adc360b13341")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+997487dd66b0c38ca9a9820b69097c68433384f5")]
 [assembly: System.Reflection.AssemblyProductAttribute("KycAggregationService.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("KycAggregationService.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
