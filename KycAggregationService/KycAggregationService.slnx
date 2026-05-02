@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="KycAggregationService.Api/KycAggregationService.Api.csproj" />
+  <Project Path="KycAggregationService.Application/KycAggregationService.Application.csproj" />
+  <Project Path="KycAggregationService.Infrastructure/KycAggregationService.Infrastructure.csproj" />
+  <Project Path="KycAggregationService.Tests/KycAggregationService.Tests.csproj" />
+</Solution>
