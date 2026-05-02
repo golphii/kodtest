@@ -1,6 +1,4 @@
-using KycAggregationService.Application;
-using KycAggregationService.Infrastructure.ExternalServices;
-using KycAggregationService.Infrastructure.Persistence;
+using KycAggregationService.Api.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,14 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddHttpClient(nameof(CustomerDataClient), client =>
-{
-    client.BaseAddress = new Uri("https://customerdataapi.azurewebsites.net/api/");
-    client.Timeout = TimeSpan.FromSeconds(10);
-});
-
-builder.Services.AddScoped<ICustomerDataClient, CustomerDataClient>();
-builder.Services.AddScoped<ICustomerDataRepository, CustomerDataRepository>();
+builder.Services.RegisterServices(builder.Configuration);
 
 var app = builder.Build();
 
@@ -27,14 +18,6 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.MapGet("/kyc-data/{ssn}", async (string ssn, IGetKycCustomerDataQueryHandler handler, CancellationToken cancellationToken) =>
-    {
-        var result = await handler.Handle(new GetKycCustomerDataQuery(ssn), cancellationToken);
-        
-        return result is null
-            ? Results.NotFound()
-            : Results.Ok(result);
-    })
-.WithName("GetAggregatedKycData");
+app.RegisterEndpoints();
 
 app.Run();
