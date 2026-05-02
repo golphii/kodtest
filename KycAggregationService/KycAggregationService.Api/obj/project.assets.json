@@ -41,6 +41,7 @@
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
         "dependencies": {
+          "KycAggregationService.Contracts": "1.0.0",
           "KycAggregationService.Infrastructure": "1.0.0"
         },
         "compile": {

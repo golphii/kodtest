@@ -2,7 +2,7 @@ using KycAggregationService.Infrastructure.ExternalServices.Dtos;
 
 namespace KycAggregationService.Infrastructure.ExternalServices;
 
-public class CustomerDataClient
+public class CustomerDataClient : ICustomerDataClient
 {
     private readonly HttpClient _httpClient;
     

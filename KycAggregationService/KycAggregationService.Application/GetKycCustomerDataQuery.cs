@@ -1,6 +1,3 @@
 ﻿namespace KycAggregationService.Application;
 
-public class GetKycCustomerDataQuery
-{
-
-}
+public record GetKycCustomerDataQuery(string Ssn);
