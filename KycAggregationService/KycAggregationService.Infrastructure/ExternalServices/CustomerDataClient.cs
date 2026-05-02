@@ -28,7 +28,7 @@ public class CustomerDataClient : ICustomerDataClient
         return GetInternal<KycFormDto>(new Uri($"kyc-form/{ssn}/{date}"), cancellationToken);
     }
 
-    private async Task<T> GetInternal<T>(Uri requestUri, CancellationToken cancellationToken)
+    private async Task<T?> GetInternal<T>(Uri requestUri, CancellationToken cancellationToken)
     {
         var response = await _httpClient.GetAsync(requestUri, cancellationToken);
         
