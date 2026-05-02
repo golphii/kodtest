@@ -1,5 +1,6 @@
 using KycAggregationService.Contracts;
 using KycAggregationService.Infrastructure.ExternalServices.Dtos;
+using KycAggregationService.Infrastructure.Persistence.Models;
 
 namespace KycAggregationService.Application.Mappers;
 
@@ -26,6 +27,21 @@ public static class AggregatedKycDataMapper
             Email = contactDetails.Emails?.FirstOrDefault(e => e.Preferred)?.EmailAddress,
             TaxCountry = kycForm.Items.FirstOrDefault(i => i.Key == "tax_country")?.Value ?? string.Empty,
             Income = income
+        };
+    }
+    
+    public static AggregatedKycData? Create(AggregatedKycDataModel model)
+    {
+        return new() 
+        {
+            Ssn = model.Ssn,
+            FirstName = model.FirstName,
+            LastName = model.LastName,
+            Address = model.Address,
+            PhoneNumber = model.PhoneNumber,
+            Email = model.Email,
+            TaxCountry = model.TaxCountry,
+            Income = model.Income
         };
     }
 }

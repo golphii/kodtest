@@ -1,0 +1,1 @@
+SELECT * FROM [AggregatedKycData] WHERE [Ssn] = @ssn;

@@ -1,11 +1,15 @@
 using Dapper;
 using KycAggregationService.Infrastructure.Persistence.Models;
+using KycAggregationService.Infrastructure.Persistence.Sql;
 using Microsoft.Data.SqlClient;
     
 namespace KycAggregationService.Infrastructure.Persistence;
 
 public class CustomerDataRepository(Func<SqlConnection> connectionFactory) : ICustomerDataRepository
 {
+    private static readonly string CreateAggregatedKycDataSql = SqlLoader.Load("InsertAggregatedKycData.sql");
+    private static readonly string GetAggregatedKycDataSql = SqlLoader.Load("GetAggregatedKycData.sql");
+    
     public async Task<AggregatedKycDataModel?> GetAggregatedKycData(string ssn, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -13,6 +17,15 @@ public class CustomerDataRepository(Func<SqlConnection> connectionFactory) : ICu
         using var connection = connectionFactory();
 
         return await connection.QueryFirstOrDefaultAsync<AggregatedKycDataModel>(
-            "SELECT * FROM [AggregatedKycData] WHERE [Ssn] = @ssn", new { ssn });
+            GetAggregatedKycDataSql, new { ssn });
+    }
+
+    public async Task CreateAggregatedKycData(AggregatedKycDataModel model, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        using var connection = connectionFactory();
+
+        await connection.ExecuteAsync(CreateAggregatedKycDataSql, model);
     }
 }
