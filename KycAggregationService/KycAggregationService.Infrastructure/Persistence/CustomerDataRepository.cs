@@ -16,7 +16,9 @@ public class CustomerDataRepository(Func<SqlConnection> connectionFactory) : ICu
 
         using var connection = connectionFactory();
 
-        return await connection.QueryFirstOrDefaultAsync<AggregatedKycDataModel>(
+        await connection.OpenAsync();
+        
+        return await connection.QueryFirstOrDefaultAsync<AggregatedKycDataModel?>(
             GetAggregatedKycDataSql, new { ssn });
     }
 

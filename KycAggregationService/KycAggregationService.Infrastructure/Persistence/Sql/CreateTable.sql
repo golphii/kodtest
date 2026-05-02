@@ -1,0 +1,13 @@
+-- CREATE TABLE AggregatedKycData (
+--     Id INT IDENTITY(1,1) PRIMARY KEY,
+--     Ssn NVARCHAR(50) NOT NULL,
+--     FirstName NVARCHAR(100) NOT NULL,
+--     LastName NVARCHAR(100) NOT NULL,
+--     Address NVARCHAR(255) NOT NULL,
+--     PhoneNumber NVARCHAR(50) NULL,
+--     Email NVARCHAR(255) NULL,
+--     TaxCountry NVARCHAR(100) NOT NULL,
+--     Income INT NULL
+-- );
+-- 
+-- CREATE UNIQUE INDEX IX_AggregatedKycData_Ssn ON AggregatedKycData (Ssn);

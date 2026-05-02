@@ -11,13 +11,15 @@ public static class RegisterServicesExtensions
     {
         services.AddHttpClient(nameof(CustomerDataClient), client =>
         {
-            client.BaseAddress = new Uri(configuration["CustomerDataApiUri"] ?? throw new NullReferenceException("CustomerDataApiUri"));
+            const string configKey = "ExternalServices:CustomerDataApiUri";
+            client.BaseAddress = new Uri(configuration[configKey] ?? throw new NullReferenceException(configKey));
             client.Timeout = TimeSpan.FromSeconds(10);
         });
 
         services.AddScoped<Func<SqlConnection>>(_ =>
         {
-            return () => new SqlConnection(configuration.GetConnectionString("Default"));
+            var connectionString = configuration.GetConnectionString("DefaultConnection");
+            return () => new SqlConnection(connectionString);
         });
         
         services.AddScoped<ICustomerDataClient, CustomerDataClient>();

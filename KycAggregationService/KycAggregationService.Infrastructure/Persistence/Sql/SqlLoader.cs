@@ -6,9 +6,16 @@ public static class SqlLoader
     {
         var assembly = typeof(CustomerDataRepository).Assembly;
 
-        using var stream = assembly.GetManifestResourceStream($"KycAggregationService.Infrastructure.Persistence.Sql.{fileName}");
-        using var reader = new StreamReader(stream!);
+        var resourceName = assembly
+            .GetManifestResourceNames()
+            .FirstOrDefault(x => x.EndsWith($".Sql.{fileName}"));
 
+        if (resourceName is null) throw new InvalidOperationException($"SQL file '{fileName}' not found.");
+
+        using var stream = assembly.GetManifestResourceStream(resourceName)
+                           ?? throw new InvalidOperationException($"Stream was null for '{resourceName}'.");
+
+        using var reader = new StreamReader(stream);
         return reader.ReadToEnd();
     }
 }

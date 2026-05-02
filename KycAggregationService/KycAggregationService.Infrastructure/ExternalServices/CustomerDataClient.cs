@@ -13,24 +13,24 @@ public class CustomerDataClient : ICustomerDataClient
     
     public Task<PersonalDetailsDto?> GetPersonalDetailsAsync(string ssn, CancellationToken cancellationToken)
     {
-        return GetInternal<PersonalDetailsDto>(new Uri($"personal-details/{ssn}"), cancellationToken);
+        return GetInternal<PersonalDetailsDto>($"personal-details/{ssn}", cancellationToken);
     }
 
     public Task<ContactDetailsDto?> GetContactDetailsAsync(string ssn, CancellationToken cancellationToken)
     {
-        return GetInternal<ContactDetailsDto>(new Uri($"contact-details/{ssn}"), cancellationToken);
+        return GetInternal<ContactDetailsDto>($"contact-details/{ssn}", cancellationToken);
     }
 
     public Task<KycFormDto?> GetKycFormAsync(string ssn, DateTime asOfDate, CancellationToken cancellationToken)
     {
         var date = asOfDate.ToString("yyyy-MM-dd");
 
-        return GetInternal<KycFormDto>(new Uri($"kyc-form/{ssn}/{date}"), cancellationToken);
+        return GetInternal<KycFormDto>($"kyc-form/{ssn}/{date}", cancellationToken);
     }
 
-    private async Task<T?> GetInternal<T>(Uri requestUri, CancellationToken cancellationToken)
+    private async Task<T?> GetInternal<T>(string url, CancellationToken cancellationToken)
     {
-        var response = await _httpClient.GetAsync(requestUri, cancellationToken);
+        var response = await _httpClient.GetAsync(new Uri(url, UriKind.Relative), cancellationToken);
         
         response.EnsureSuccessStatusCode();
         

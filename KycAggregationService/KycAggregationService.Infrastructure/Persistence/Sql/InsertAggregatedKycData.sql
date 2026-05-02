@@ -6,7 +6,7 @@ INSERT INTO [AggregatedKycData] (
     [PhoneNumber],
     [Email],
     [TaxCountry],
-    [Income]
+[Income]
 )
 VALUES (
     @Ssn,
@@ -17,4 +17,4 @@ VALUES (
     @Email,
     @TaxCountry,
     @Income
-);
+    );
