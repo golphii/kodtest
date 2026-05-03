@@ -1,5 +1,3 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace KycAggregationService.Application.Validation;
 
 public class GetKycCustomerDataQueryValidator
@@ -8,12 +6,12 @@ public class GetKycCustomerDataQueryValidator
     {
         if (string.IsNullOrWhiteSpace(query.Ssn))
         {
-            throw new ValidationException("Ssn must have a value");
+            throw new Exceptions.ValidationException("Ssn must have a value");
         }
 
-        if (query.Ssn.Length != 10)
+        if (query.Ssn.Length != 12)
         {
-            throw new ValidationException("Ssn must be 10 digits");
+            throw new Exceptions.ValidationException("Ssn must be 12 digits");
         }
     }
 }

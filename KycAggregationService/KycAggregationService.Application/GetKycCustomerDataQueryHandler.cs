@@ -1,4 +1,5 @@
 using KycAggregationService.Application.Mappers;
+using KycAggregationService.Application.Validation;
 using KycAggregationService.Contracts;
 using KycAggregationService.Infrastructure.ExternalServices;
 using KycAggregationService.Infrastructure.Persistence;
@@ -9,6 +10,8 @@ public class GetKycCustomerDataQueryHandler(ICustomerDataClient client, ICustome
 {
     public async Task<AggregatedKycData?> Handle(GetKycCustomerDataQuery query, CancellationToken cancellationToken)
     {
+        GetKycCustomerDataQueryValidator.ValidateQuery(query);
+        
         var ssn = query.Ssn;
 
         var model = await repository.GetAggregatedKycData(ssn, cancellationToken);

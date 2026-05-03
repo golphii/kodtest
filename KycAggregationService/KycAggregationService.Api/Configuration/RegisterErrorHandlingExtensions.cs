@@ -26,8 +26,8 @@ public static class RegisterErrorHandlingExtensions
                 
                 var problem = exception switch
                 {
-                    DomainException de => ToProblemDetails(de.Code, de.Message, StatusCodes.Status400BadRequest),
-                    ValidationException ve => ToProblemDetails(ve.Code, ve.Message, StatusCodes.Status400BadRequest),
+                    DomainException de => ToProblemDetails(de.Title, de.Message, StatusCodes.Status400BadRequest),
+                    ValidationException ve => ToProblemDetails(ve.Title, ve.Message, StatusCodes.Status400BadRequest),
                     _ => new ProblemDetails
                     {
                         Title = "Unexpected error",
@@ -64,7 +64,7 @@ public static class RegisterErrorHandlingExtensions
                 return;
     
             case DomainException de:
-                logger.LogWarning(ex, "Domain error: {Code}", de.Code);
+                logger.LogWarning(ex, "Domain error: {Title}", de.Title);
                 return;
     
             default:

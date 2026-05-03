@@ -7,7 +7,7 @@ namespace KycAggregationService.Infrastructure.Persistence;
 
 public class CustomerDataRepository(Func<SqlConnection> connectionFactory) : ICustomerDataRepository
 {
-    private static readonly string CreateAggregatedKycDataSql = SqlLoader.Load("InsertAggregatedKycData.sql");
+    private static readonly string InsertAggregatedKycDataSql = SqlLoader.Load("InsertAggregatedKycData.sql");
     private static readonly string GetAggregatedKycDataSql = SqlLoader.Load("GetAggregatedKycData.sql");
     
     public async Task<AggregatedKycDataModel?> GetAggregatedKycData(string ssn, CancellationToken cancellationToken)
@@ -28,6 +28,6 @@ public class CustomerDataRepository(Func<SqlConnection> connectionFactory) : ICu
 
         using var connection = connectionFactory();
 
-        await connection.ExecuteAsync(CreateAggregatedKycDataSql, model);
+        await connection.ExecuteAsync(InsertAggregatedKycDataSql, model);
     }
 }
