@@ -27,7 +27,7 @@ public static class RegisterErrorHandlingExtensions
                 var problem = exception switch
                 {
                     DomainException de => ToProblemDetails(de.Title, de.Message, StatusCodes.Status400BadRequest),
-                    ValidationException ve => ToProblemDetails(ve.Title, ve.Message, StatusCodes.Status400BadRequest),
+                    CustomValidationException ve => ToProblemDetails(ve.Title, ve.Message, StatusCodes.Status400BadRequest),
                     _ => new ProblemDetails
                     {
                         Title = "Unexpected error",
@@ -60,7 +60,7 @@ public static class RegisterErrorHandlingExtensions
     {
         switch (ex)
         {
-            case ValidationException:
+            case CustomValidationException:
                 return;
     
             case DomainException de:

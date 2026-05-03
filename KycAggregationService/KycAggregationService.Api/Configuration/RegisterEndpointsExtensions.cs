@@ -71,7 +71,7 @@ public static class RegisterEndpointsExtensions
                             {
                                 Example = System.Text.Json.JsonSerializer.SerializeToNode(new ProblemDetails
                                 {
-                                    Title = nameof(ValidationException),
+                                    Title = nameof(CustomValidationException),
                                     Detail = "Invalid input value.",
                                     Status = StatusCodes.Status400BadRequest
                                 })

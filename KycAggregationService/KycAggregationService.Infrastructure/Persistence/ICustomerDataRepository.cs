@@ -4,7 +4,7 @@ namespace KycAggregationService.Infrastructure.Persistence;
 
 public interface ICustomerDataRepository
 {
-    Task<AggregatedKycDataModel?> GetAggregatedKycData(string ssn, CancellationToken cancellationToken);
+    Task<AggregatedKycDataModel?> GetAggregatedKycData(string ssn, CancellationToken cancellationToken = default);
     
-    Task CreateAggregatedKycData(AggregatedKycDataModel model, CancellationToken cancellationToken);
+    Task CreateAggregatedKycData(AggregatedKycDataModel model, CancellationToken cancellationToken = default);
 }

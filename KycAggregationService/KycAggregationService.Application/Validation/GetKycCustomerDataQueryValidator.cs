@@ -6,12 +6,12 @@ public class GetKycCustomerDataQueryValidator
     {
         if (string.IsNullOrWhiteSpace(query.Ssn))
         {
-            throw new Exceptions.ValidationException("Ssn must have a value");
+            throw new Exceptions.CustomValidationException("Ssn must have a value");
         }
 
         if (query.Ssn.Length != 12)
         {
-            throw new Exceptions.ValidationException("Ssn must be 12 digits");
+            throw new Exceptions.CustomValidationException("Ssn must be 12 digits");
         }
     }
 }
